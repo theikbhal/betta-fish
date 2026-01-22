@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Betta Fish Natural Tank Setup</title>
+  <style>
+    :root {
+      --bg: #0e1f1a;
+      --card: #142f28;
+      --accent: #2dd4bf;
+      --text: #e6fffa;
+      --muted: #9fe3d8;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Ubuntu, sans-serif;
+      background: linear-gradient(180deg, #0b1a16, #0e1f1a);
+      color: var(--text);
+    }
+
+    header {
+      padding: 1.2rem;
+      text-align: center;
+      background: radial-gradient(circle at top, #164e45, #0e1f1a);
+    }
+
+    header h1 {
+      margin: 0 0 0.3rem;
+      font-size: 1.4rem;
+    }
+
+    header p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    main {
+      padding: 1rem;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 1rem;
+      padding: 1rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    .card h2 {
+      margin-top: 0;
+      font-size: 1.1rem;
+      color: var(--accent);
+    }
+
+    ul {
+      padding-left: 1.2rem;
+      margin: 0.5rem 0 0;
+    }
+
+    li {
+      margin-bottom: 0.4rem;
+      font-size: 0.95rem;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .step {
+      background: #0f2a23;
+      border-left: 4px solid var(--accent);
+      padding: 0.6rem 0.8rem;
+      border-radius: 0.6rem;
+      font-size: 0.9rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(45,212,191,0.15);
+      color: var(--accent);
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
+    }
+
+    button {
+      flex: 1;
+      border: none;
+      border-radius: 0.7rem;
+      padding: 0.6rem;
+      background: var(--accent);
+      color: #063b34;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button.secondary {
+      background: #0f3a31;
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    @media (min-width: 768px) {
+      header h1 { font-size: 1.8rem; }
+      main { max-width: 900px; margin: auto; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Betta Fish – Natural Tank Build</h1>
+  <p>From artificial decor to a living ecosystem (mobile‑first single file)</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>About the Build</h2>
+    <p>This page documents a beginner-friendly transformation of a betta fish tank into a fully natural ecosystem using live plants, driftwood, tannins, shrimp, and proper equipment.</p>
+  </section>
+
+  <section class="card">
+    <h2>Problems with Artificial Tanks</h2>
+    <ul>
+      <li>Sharp plastic plants can tear betta fins</li>
+      <li>No biological benefits</li>
+      <li>Stressful and boring environment</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Natural Tank Materials</h2>
+    <ul>
+      <li>Live aquatic plants</li>
+      <li>Driftwood (center hardscape)</li>
+      <li>Sand + nutrient substrate</li>
+      <li>Filter with beneficial bacteria</li>
+      <li>Heater & light</li>
+      <li>Indian almond leaves (tannins)</li>
+      <li>Blue dream shrimp</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Step-by-Step Timeline</h2>
+    <div class="timeline" id="timeline"></div>
+  </section>
+
+  <section class="card">
+    <h2>Betta Care Highlights</h2>
+    <ul>
+      <li>Warm, heated water reduces stress</li>
+      <li>Tannins improve health & color</li>
+      <li>Live plants provide resting spots</li>
+      <li>Can even learn simple tricks!</li>
+    </ul>
+    <div class="actions">
+      <button onclick="toggleTips()">Show Care Tips</button>
+      <button class="secondary" onclick="scrollToTop()">Top</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Inspired by a natural betta fish build • Single file HTML/CSS/JS</p>
+</footer>
+
+<script>
+  const steps = [
+    "Remove betta fish to a temporary peaceful tank",
+    "Drain water and remove plastic plants & gravel",
+    "Add live substrate with beneficial bacteria",
+    "Place driftwood as center hardscape",
+    "Plant background and foreground plants",
+    "Fill tank with mixed old + fresh water",
+    "Install filter, heater, and light",
+    "Add root tabs for plant nutrition",
+    "Boil Indian almond leaves for tannins",
+    "Let tank stabilize overnight",
+    "Add shrimp after drip acclimation",
+    "Reintroduce betta fish",
+    "Add live plant hammocks",
+    "Train betta to jump for food"
+  ];
+
+  const timeline = document.getElementById('timeline');
+
+  steps.forEach((text, i) => {
+    const div = document.createElement('div');
+    div.className = 'step';
+    div.innerHTML = `<span class="badge">Step ${i + 1}</span><br>${text}`;
+    timeline.appendChild(div);
+  });
+
+  function toggleTips() {
+    alert("Tip: Bettas love calm water, warm temperatures, tannins, and places to rest near the surface.");
+  }
+
+  function scrollToTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
